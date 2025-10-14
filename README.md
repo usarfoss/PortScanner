@@ -8,7 +8,7 @@
 
 With this port scanner, I just attempt to connect<sup>This is a form of "reconnaissance" for hackers and penetration testers</sup> at various ports, and do nothing else. If I'm able to connect to open ports, then I know at least the port is open.
 
-## Pre-requisites :rotating_light:
+## Pre-requisite :rotating_light:
 
 [![node-current](https://img.shields.io/node/v/express?logo=node.js)](https://nodejs.org/) [![GitHub top language](https://img.shields.io/github/languages/top/vinitshahdeo/PortScanner?logo=python&logoColor=white)](https://www.python.org/)
 
@@ -23,7 +23,7 @@ With this port scanner, I just attempt to connect<sup>This is a form of "reconna
 
 ## How to run? :rocket:
 
-### To run Port Scanner: (Via Terminal)
+### To run Port Scanner: (Via Terminal) Nigga
 
 - **Open terminal** and **type `npm install`**: This will install the dependencies ([Express](https://expressjs.com)).
 
