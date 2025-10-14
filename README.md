@@ -23,7 +23,7 @@ With this port scanner, I just attempt to connect<sup>This is a form of "reconna
 
 ## How to run? :rocket:
 
-### To run Port Scanner: (Via Terminal)
+### To run Port Scanner: (Via Terminal) Nigga
 
 - **Open terminal** and **type `npm install`**: This will install the dependencies ([Express](https://expressjs.com)).
 
