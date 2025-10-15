@@ -1,87 +1,89 @@
-#!/usr/bin/env python
+from flask import Flask, render_template, request, jsonify
 import socket
-import subprocess
-import sys
-from datetime import datetime
-import json
-import os
+import time
 import threading
-import __builtin__
-from multi.scanner_thread import split_processing
+from queue import Queue
 
-exc = getattr(__builtin__, "IOError", "FileNotFoundError")
+app = Flask(__name__)
 
-# Clear the screen
-subprocess.call('clear', shell=True)
-
-# Ask for input
-remoteServer = raw_input("Enter a remote host to scan: ")
-remoteServerIP = socket.gethostbyname(remoteServer)
-
-# Print a nice banner with information on which host we are about to scan
-print "-" * 60
-print "Please wait, scanning remote host....", remoteServerIP
-print "-" * 60
-
-# Resolves the relative path to absolute path
-# [BUG]: https://github.com/vinitshahdeo/PortScanner/issues/19
-def get_absolute_path(relative_path):
-    dir = os.path.dirname(os.path.abspath(__file__))
-    split_path = relative_path.split("/")
-    absolute_path = os.path.join(dir, *split_path)
-    return absolute_path
-
-# Check what time the scan started
-t1 = datetime.now()
-
-# Getting port range values from config.json
-try:
-    with open(get_absolute_path('../config.json')) as config_file:
-        config = json.load(config_file)
-        print get_absolute_path('../config.json')
-    range_high = int(config['range']['high'])
-    range_low = int(config['range']['low'])
-    # defining number of threads running concurrently
-    CONST_NUM_THREADS = int(config['thread']['count'])
-
-except IOError:
-    print("config.json file not found")
-except ValueError:
-    print("Kindly check the json file for appropriateness of range")
-
-ports = list(range(range_low, range_high, 1))
-# scanning the port only in range of (range_low, range_high)
-
-def scan(ports, range_low, range_high):
-    try:
-        for port in range(range_low, range_high):
+class PortScanner:
+    def __init__(self):
+        self.open_ports = []
+        self.print_lock = threading.Lock()
+    
+    def scan_port(self, host, port, timeout=1):
+        """
+        Scan a single port
+        """
+        try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            result = sock.connect_ex((remoteServerIP, port))
-            if result == 0:
-                print "Port {}: 	 Open".format(port)
+            sock.settimeout(timeout)
+            result = sock.connect_ex((host, port))
             sock.close()
+            
+            if result == 0:
+                with self.print_lock:
+                    self.open_ports.append(port)
+                return True
+            return False
+        except:
+            return False
+    
+    def worker(self, host, timeout):
+        """
+        Worker thread function
+        """
+        while True:
+            port = self.port_queue.get()
+            self.scan_port(host, port, timeout)
+            self.port_queue.task_done()
+    
+    def scan_ports(self, host, start_port, end_port, num_threads=100, timeout=1):
+        """
+        Multithreaded port scanning
+        """
+        self.open_ports = []
+        self.port_queue = Queue()
+        
+        # Start worker threads
+        for _ in range(num_threads):
+            thread = threading.Thread(target=self.worker, args=(host, timeout))
+            thread.daemon = True
+            thread.start()
+        
+        # Add ports to queue
+        for port in range(start_port, end_port + 1):
+            self.port_queue.put(port)
+        
+        # Wait for completion
+        self.port_queue.join()
+        
+        return sorted(self.open_ports)
 
-    except KeyboardInterrupt:
-        print "You pressed Ctrl+C"
-        sys.exit()
+scanner = PortScanner()
 
-    except socket.gaierror:
-        print 'Hostname could not be resolved. Exiting'
-        sys.exit()
+@app.route('/')
+def index():
+    return render_template('index.html')
 
-    except socket.error:
-        print "Couldn't connect to server"
-        sys.exit()
+@app.route('/input', methods=['POST'])
+def handle_input():
+    host = request.form['host']
+    range_low = int(request.form['range_low'])
+    range_high = int(request.form['range_high'])
+    
+    start_time = time.time()
+    open_ports = scanner.scan_ports(host, range_low, range_high)
+    end_time = time.time()
+    
+    total_time = round(end_time - start_time, 2)
+    
+    return render_template('index.html', 
+                         host=host, 
+                         range_low=range_low, 
+                         range_high=range_high,
+                         portnum=open_ports,
+                         total=total_time)
 
-
-# calling function from scanner_thread.py for multithreading
-split_processing(ports, CONST_NUM_THREADS, scan, range_low, range_high)
-
-# Checking the time again
-t2 = datetime.now()
-
-# Calculates the difference of time, to see how long it took to run the script
-total = t2 - t1
-
-# Printing the information to screen
-print 'Scanning Completed in: ', total
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)
