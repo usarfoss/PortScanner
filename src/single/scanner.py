@@ -1,51 +1,57 @@
-#!/usr/bin/env python
+
 import socket
-import subprocess
-import sys
-from datetime import datetime
+import time
 
-# Clear the screen
-subprocess.call('clear', shell=True)
+def port_scanner(host, start_port, end_port, timeout=1):
+    """
+    Simple port scanner without multithreading (Python3 compatible)
+    """
+    open_ports = []
+    start_time = time.time()
 
-# Ask for input
-remoteServer    = raw_input("Enter a remote host to scan: ")
-remoteServerIP  = socket.gethostbyname(remoteServer)
+    print(f"Scanning {host} from port {start_port} to {end_port}")
 
-# Print a nice banner with information on which host we are about to scan
-print "-" * 60
-print "Please wait, scanning remote host....", remoteServerIP
-print "-" * 60
+    for port in range(start_port, end_port + 1):
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            sock.settimeout(timeout)
+            result = sock.connect_ex((host, port))
 
-# Check what time the scan started
-t1 = datetime.now()
+            if result == 0:
+                print(f"Port {port}: Open")
+                open_ports.append(port)
 
-# scanning the port only in range of (1, 8888)
+            sock.close()
 
-try:
-    for port in range(1,8888):  
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        result = sock.connect_ex((remoteServerIP, port))
-        if result == 0:
-            print "Port {}: 	 Open".format(port)
-        sock.close()
+        except KeyboardInterrupt:
+            print("Scan interrupted by user")
+            break
+        except socket.gaierror:
+            print("Hostname could not be resolved")
+            break
+        except socket.error:
+            print("Couldn't connect to server")
+            break
 
-except KeyboardInterrupt:
-    print "You pressed Ctrl+C"
-    sys.exit()
+    end_time = time.time()
+    scan_time = end_time - start_time
 
-except socket.gaierror:
-    print 'Hostname could not be resolved. Exiting'
-    sys.exit()
+    print(f"\nScan completed in {scan_time:.2f} seconds")
+    print(f"Found {len(open_ports)} open ports")
 
-except socket.error:
-    print "Couldn't connect to server"
-    sys.exit()
+    return open_ports, scan_time
 
-# Checking the time again
-t2 = datetime.now()
+def main():
+    host = input("Enter the host to scan: ")
+    start_port = int(input("Enter the start port: "))
+    end_port = int(input("Enter the end port: "))
 
-# Calculates the difference of time, to see how long it took to run the script
-total =  t2 - t1
+    open_ports, scan_time = port_scanner(host, start_port, end_port)
 
-# Printing the information to screen
-print 'Scanning Completed in: ', total
+    if open_ports:
+        print("\nOpen ports:")
+        for port in open_ports:
+            print(f"  Port {port}")
+
+if __name__ == "__main__":
+    main()
