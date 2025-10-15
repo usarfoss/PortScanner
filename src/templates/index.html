@@ -20,32 +20,75 @@
 </head>
 
 <body>
-    <div id="navbar">
-        <ul class="sidenav sidenav-fixed">
+    <!-- Top navbar (mobile + desktop) -->
+        <nav class="white z-depth-0">
+            <div class="nav-wrapper" style="padding-left:1rem; padding-right:1rem;">
+                <a href="#!" class="brand-logo black-text navtitle">Port Scanner</a>
+
+                <!-- Mobile menu trigger -->
+                <a href="#" data-target="mobile-sidenav" class="sidenav-trigger right">
+                    <i class="material-icons black-text">menu</i>
+                </a>
+
+                <!-- Desktop right menu -->
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="#!">Scan Port</a></li>
+                    <li><a href="#!">About</a></li>
+                    <li><a href="#!">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Mobile sidenav -->
+        <ul id="mobile-sidenav" class="sidenav">
             <li>
                 <div class="user-view">
-                    <div class="background" style="background-color:  #3b6978;">
-                        <!-- <img src="images/office.jpg"> -->
-                    </div>
+                    <div class="background" style="background-color:#3b6978; height:80px"></div>
                     <a href="#user"><img class="circle" src=""></a>
-                    <a href="#name"><span class="white-text name" style="padding-bottom: 5%;" class="navtitle">Port
-                            Scanner<br></span></a>
+                    <a href="#name"><span class="white-text name navtitle">Port Scanner</span></a>
                 </div>
             </li>
             <li><a href="#!">Scan Port</a></li>
             <li><a href="#!">About</a></li>
             <li><a href="#!">Contact</a></li>
-            <div style="text-align:center; margin-top:20px;">
-              <a href="https://github.com/vinitshahdeo/PortScanner">
-                <i class="fa fa-github" style="font-size:48px; color:#3b6978;"></i>
-              </a>
-            </div>
-
-
+            <li class="divider"></li>
+            <li style="text-align:center; padding:1rem 0;">
+                <a href="https://github.com/vinitshahdeo/PortScanner">
+                    <i class="fa fa-github" style="font-size:32px; color:#3b6978;"></i>
+                </a>
+            </li>
         </ul>
 
-        <script type="text/javascript" src="static/js/materialize.min.js"></script>
-    </div>
+        <!-- Desktop fixed sidenav (optional) -->
+        <ul id="desktop-sidenav" class="sidenav sidenav-fixed hide-on-small-only">
+            <li>
+                <div class="user-view">
+                    <div class="background" style="background-color:#3b6978; height:120px"></div>
+                    <a href="#user"><img class="circle" src=""></a>
+                    <a href="#name">
+                        <span class="white-text name navtitle" style="padding:12px 12px; display:block;">Port Scanner</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#!">Scan Port</a></li>
+            <li><a href="#!">About</a></li>
+            <li><a href="#!">Contact</a></li>
+            <li class="divider"></li>
+            <li style="text-align:center; padding:1rem 0;">
+                <a href="https://github.com/vinitshahdeo/PortScanner">
+                    <i class="fa fa-github" style="font-size:36px; color:#3b6978;"></i>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Initialize Materialize Sidenav -->
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var elems = document.querySelectorAll('.sidenav');
+            var instances = M.Sidenav.init(elems, { edge: 'left' });
+        });
+        </script>
+
     <div id="showpage">
         <span id="showtitle">Port Scanner</span>
         <div id="line"></div>
