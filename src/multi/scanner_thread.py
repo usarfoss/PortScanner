@@ -1,10 +1,12 @@
 import threading
 import socket
+
 from queue import Queue
 import time
-
 print_lock = threading.Lock()
 open_ports = []
+
+
 
 def port_scan(host, port, timeout=1):
     """
@@ -23,7 +25,7 @@ def port_scan(host, port, timeout=1):
         return False
     except Exception as e:
         return False
-        def scan_worker(host, timeout):
+def scan_worker(host, timeout):
     """
     Worker function for multithreading
     """
