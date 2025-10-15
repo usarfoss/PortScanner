@@ -87,3 +87,114 @@ i{
     color:black;
     padding:2%;
 }
+
+/* Responsive Navbar Toggle */
+.nav-toggle-btn{
+    display: none;
+}
+
+/* Base sidenav transition for custom toggle */
+.sidenav{
+    transition: transform 0.3s ease;
+}
+
+/* Mobile & Tablet */
+@media (max-width: 992px){
+    body{
+        display: block;
+    }
+
+    /* Show toggle button */
+    .nav-toggle-btn{
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 1001;
+        background-color: #3b6978;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-toggle-title{
+        font-family: 'Hind Madurai', sans-serif;
+        font-size: 16px;
+    }
+
+    /* Make sidenav slide over content */
+    #navbar .sidenav{
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        transform: translateX(-100%);
+        z-index: 1000;
+        will-change: transform;
+    }
+
+    /* Open when checkbox checked */
+    #nav-toggle:checked ~ #navbar .sidenav{
+        transform: translateX(0);
+    }
+
+    /* Content spacing so it isn't hidden by the toggle button */
+    #showpage{
+        margin: 70px 16px 16px 16px;
+        width: auto;
+        height: auto;
+        font-size: 24px;
+    }
+
+    #form{
+        width: 100%;
+        margin-left: 0;
+    }
+
+    #scan-port-button{
+        margin-left: 0;
+    }
+
+    #timer, #history{
+        height: auto;
+        padding: 16px;
+    }
+
+    #line2{
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+
+    i{
+        margin-top: 0;
+    }
+}
+
+/* Desktop */
+@media (min-width: 993px){
+    .nav-toggle-btn{
+        display: none;
+    }
+
+    #navbar .sidenav.sidenav-fixed{
+        transform: none !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 280px;
+    }
+
+    /* Keep layout similar to original on large screens */
+    #showpage{
+        margin-left: 3%;
+        margin-right: 3%;
+        height: 100vh;
+        font-size: 30px;
+    }
+}
