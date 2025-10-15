@@ -87,3 +87,83 @@ i{
     color:black;
     padding:2%;
 }
+/* --- For Tablets --- */
+@media screen and (min-width: 601px) and (max-width: 992px) {
+    body {
+        flex-direction: column;
+        align-items: center;
+    }
+    #showpage, #timer, #history {
+        margin-left: 0;
+        width: 80%;
+        height: auto;
+    }
+    #timer-head {
+        font-size: 24px;
+    }
+    #seconds, #minutes {
+        font-size: 3.5em;
+    }
+    #colon {
+        font-size: 3.5em;
+    }
+    #form {
+        width: 60vw;
+        margin-left: 0;
+    }
+}
+
+/* --- For Mobile --- */
+@media screen and (max-width: 600px) {
+    body {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    #showpage {
+        margin: 0;
+        padding: 5%;
+        width: 100%;
+        height: auto;
+    }
+
+    #form {
+        width: 90vw;
+        margin: 0 auto;
+    }
+
+    /* ✅ Timer below form */
+    #timer {
+        order: 3; /* ensures timer appears AFTER the form */
+        width: 100%;
+        height: auto;
+        padding: 5%;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    #timer-head {
+        font-size: 20px;
+    }
+
+    #seconds, #minutes {
+        font-size: 2.5em;
+    }
+
+    #colon {
+        font-size: 2.5em;
+    }
+
+    #scan-port-button {
+        margin: 1vw auto;
+        display: block;
+    }
+
+    #history {
+        height: auto;
+        padding: 5%;
+        width: 100%;
+    }
+}
+/* --- Sidenav GitHub Icon --- */
